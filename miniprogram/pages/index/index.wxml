@@ -1,0 +1,130 @@
+<view class="index">
+  <view class="hero">
+    <view class="hero-glow"></view>
+    <view class="eyebrow">A VISUAL FIELD GUIDE</view>
+    <view class="hero-title display">易于理解的<text class="title-break">线性代数</text></view>
+    <view class="hero-sub">先看见，再证明。把矩阵看成动作，把行列式看成面积。</view>
+
+    <view class="hero-stats">
+      <view class="stat">
+        <text class="stat-num display">6</text>
+        <text class="stat-label">章</text>
+      </view>
+      <view class="stat-line"></view>
+      <view class="stat">
+        <text class="stat-num display">36</text>
+        <text class="stat-label">个概念</text>
+      </view>
+      <view class="stat-line"></view>
+      <view class="stat">
+        <text class="stat-num display">32</text>
+        <text class="stat-label">段动画</text>
+      </view>
+    </view>
+
+    <view class="hero-card">
+      <view class="hero-card-head">
+        <text class="hero-card-title">矩阵 A</text>
+        <text class="hero-card-tag mono">2 × 2</text>
+      </view>
+      <view class="matrix-row">
+        <view class="matrix-cell mono">1.2</view>
+        <view class="matrix-cell mono">−0.6</view>
+      </view>
+      <view class="matrix-row">
+        <view class="matrix-cell mono">0.5</view>
+        <view class="matrix-cell mono">1.4</view>
+      </view>
+      <view class="hero-card-foot">
+        <text class="det-label">det A</text>
+        <text class="det-value display">1.98</text>
+        <text class="det-note">有向面积</text>
+      </view>
+      <view class="hero-caption">它把单位正方形拉成一个面积为 1.98 的平行四边形。</view>
+    </view>
+  </view>
+
+  <view class="page-wrap">
+    <view class="continue card" wx:if="{{lastChapter}}" bindtap="openChapter" data-id="{{lastChapter.id}}">
+      <view class="continue-left">
+        <text class="continue-kicker">继续阅读</text>
+        <text class="continue-title">第 {{lastChapter.no}} 章 · {{lastChapter.title}}</text>
+      </view>
+      <view class="continue-arrow">→</view>
+    </view>
+
+    <view class="section-head">
+      <view class="section-label">六章地图</view>
+      <view class="search-entry" bindtap="openSearch">
+        <text class="search-icon">⌕</text>
+        <text>搜索概念</text>
+      </view>
+    </view>
+
+    <view class="chapter-list">
+      <view
+        class="chapter-card card"
+        wx:for="{{chapters}}"
+        wx:key="id"
+        bindtap="openChapter"
+        data-id="{{item.id}}"
+      >
+        <view class="chapter-top">
+          <view class="chapter-glyph" style="background:{{item.soft}};color:{{item.color}}">{{item.glyph}}</view>
+          <view class="chapter-heading">
+            <view class="chapter-no" style="color:{{item.color}}">CHAPTER {{item.no}}</view>
+            <view class="chapter-title display">{{item.title}}</view>
+            <view class="chapter-en">{{item.en}}</view>
+          </view>
+          <view class="chapter-arrow" style="color:{{item.color}}">↗</view>
+        </view>
+        <view class="chapter-sub">{{item.subtitle}}</view>
+        <view class="chapter-meta">
+          <text>{{item.count}} 个概念</text>
+          <text class="dot">·</text>
+          <text>{{item.animCount}} 段动画</text>
+          <text class="chapter-progress-text" wx:if="{{item.readCount > 0}}">已读 {{item.readCount}}/{{item.count}}</text>
+        </view>
+        <view class="progress-track">
+          <view class="progress-fill" style="width:{{item.progress}}%;background:{{item.color}}"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-label">怎么读</view>
+    <view class="how-card card">
+      <view class="how-item">
+        <view class="how-index">01</view>
+        <view class="how-body">
+          <view class="how-title">先读一句话直觉</view>
+          <view class="how-text">每页开头都有一句“人话”，先知道它在解决什么问题，再进入公式。</view>
+        </view>
+      </view>
+      <view class="how-divider"></view>
+      <view class="how-item">
+        <view class="how-index">02</view>
+        <view class="how-body">
+          <view class="how-title">再看比喻和几何</view>
+          <view class="how-text">把抽象对象换成一个能看见的画面：箭头、网格、面积、影子。</view>
+        </view>
+      </view>
+      <view class="how-divider"></view>
+      <view class="how-item">
+        <view class="how-index">03</view>
+        <view class="how-body">
+          <view class="how-title">最后动手拖动画</view>
+          <view class="how-text">点“动画演示”，拖动进度条，看参数变化时图形怎样跟着变。</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="footer">
+      <view class="footer-mark display">LA</view>
+      <view class="footer-text">
+        <view>章节划分参考 {{meta.textbook}}</view>
+        <view>{{meta.publisher}}</view>
+        <view class="footer-note">共 {{total}} 个概念，已读 {{readCount}} 个</view>
+      </view>
+    </view>
+  </view>
+</view>

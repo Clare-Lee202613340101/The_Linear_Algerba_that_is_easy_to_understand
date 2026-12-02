@@ -1,0 +1,65 @@
+<view class="search-page">
+  <view class="search-head">
+    <view class="search-kicker">FIND A CONCEPT</view>
+    <view class="search-title display">搜一个概念</view>
+    <view class="search-sub">可以搜名字、关键词，也可以搜“面积”“影子”这种直觉词。</view>
+
+    <view class="search-box">
+      <text class="search-ico">⌕</text>
+      <input
+        class="search-input"
+        value="{{query}}"
+        focus="{{true}}"
+        placeholder="例如：秩、特征值、面积"
+        placeholder-class="search-placeholder"
+        confirm-type="search"
+        bindinput="onInput"
+        bindconfirm="onSubmit"
+      />
+      <text class="clear" wx:if="{{query}}" bindtap="clear">×</text>
+    </view>
+  </view>
+
+  <view class="hot" wx:if="{{!searched}}">
+    <view class="hot-label">试试这些词</view>
+    <view class="hot-list">
+      <view class="hot-chip" wx:for="{{hot}}" wx:key="*this" bindtap="tapHot" data-word="{{item}}">{{item}}</view>
+    </view>
+
+    <view class="search-note">
+      <view class="note-mark">◈</view>
+      <view class="note-text">搜索会同时匹配概念名、关键词、一句话直觉和比喻。比如搜“影子”，能找到投影与内积。</view>
+    </view>
+  </view>
+
+  <view class="results" wx:if="{{searched}}">
+    <view class="result-meta">
+      <text class="result-count">{{results.length}}</text>
+      <text> 个相关概念</text>
+    </view>
+
+    <view class="result-list" wx:if="{{results.length}}">
+      <view
+        class="result card"
+        wx:for="{{results}}"
+        wx:key="id"
+        bindtap="openConcept"
+        data-id="{{item.id}}"
+      >
+        <view class="result-chapter" style="background:{{item.soft}};color:{{item.color}}">{{item.chapterNo}}</view>
+        <view class="result-body">
+          <view class="result-section">{{item.chapterTitle}} · {{item.sectionLabel}}</view>
+          <view class="result-title">{{item.title}}</view>
+          <view class="result-line">{{item.oneLine}}</view>
+        </view>
+        <view class="result-arrow">›</view>
+      </view>
+    </view>
+
+    <view class="empty" wx:else>
+      <view class="empty-mark display">?</view>
+      <view class="empty-title">没有找到“{{query}}”</view>
+      <view class="empty-text">换一个更短的词试试，或者从章节地图里逐章浏览。</view>
+    </view>
+  </view>
+</view>

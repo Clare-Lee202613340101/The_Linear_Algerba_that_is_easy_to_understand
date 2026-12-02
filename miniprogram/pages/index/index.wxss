@@ -1,0 +1,390 @@
+.index {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 4%, rgba(217, 164, 65, 0.16), transparent 34%),
+    linear-gradient(180deg, #F9F5EC 0%, #F7F3EA 46%, #F3EDDF 100%);
+}
+
+.hero {
+  position: relative;
+  margin: 20rpx;
+  padding: 52rpx 40rpx 40rpx;
+  border-radius: 40rpx;
+  background: #17202E;
+  color: #FFF8E8;
+  overflow: hidden;
+  box-shadow: 0 24rpx 60rpx rgba(23, 32, 46, 0.22);
+}
+
+.hero-glow {
+  position: absolute;
+  top: -180rpx;
+  right: -140rpx;
+  width: 520rpx;
+  height: 520rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 146, 60, 0.34), rgba(194, 65, 12, 0.08) 48%, transparent 70%);
+  pointer-events: none;
+}
+
+.eyebrow {
+  position: relative;
+  font-size: 20rpx;
+  letter-spacing: 6rpx;
+  color: #D9A441;
+  font-weight: 600;
+}
+
+.hero-title {
+  position: relative;
+  margin-top: 22rpx;
+  font-size: 72rpx;
+  line-height: 1.12;
+  letter-spacing: 2rpx;
+  font-weight: 700;
+}
+
+.title-break {
+  display: block;
+  color: #F3C98B;
+}
+
+.hero-sub {
+  position: relative;
+  margin-top: 22rpx;
+  max-width: 560rpx;
+  font-size: 25rpx;
+  line-height: 1.7;
+  color: rgba(255, 248, 232, 0.66);
+}
+
+.hero-stats {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 34rpx;
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+}
+
+.stat-num {
+  font-size: 44rpx;
+  line-height: 1;
+  color: #FFF8E8;
+}
+
+.stat-label {
+  margin-left: 8rpx;
+  font-size: 20rpx;
+  color: rgba(255, 248, 232, 0.48);
+}
+
+.stat-line {
+  width: 1rpx;
+  height: 32rpx;
+  margin: 0 24rpx;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.hero-card {
+  position: relative;
+  margin-top: 36rpx;
+  padding: 28rpx 28rpx 24rpx;
+  border-radius: 26rpx;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1rpx solid rgba(255, 255, 255, 0.12);
+}
+
+.hero-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-card-title {
+  font-size: 23rpx;
+  color: rgba(255, 248, 232, 0.62);
+  letter-spacing: 2rpx;
+}
+
+.hero-card-tag {
+  font-size: 20rpx;
+  color: #F3C98B;
+  padding: 2rpx 12rpx;
+  border: 1rpx solid rgba(243, 201, 139, 0.3);
+  border-radius: 999rpx;
+}
+
+.matrix-row {
+  display: flex;
+  margin-top: 10rpx;
+}
+
+.matrix-cell {
+  flex: 1;
+  margin: 5rpx;
+  padding: 20rpx 0;
+  text-align: center;
+  font-size: 38rpx;
+  color: #FFF8E8;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 12rpx;
+}
+
+.hero-card-foot {
+  display: flex;
+  align-items: baseline;
+  margin-top: 16rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx dashed rgba(255, 255, 255, 0.14);
+}
+
+.det-label {
+  font-size: 23rpx;
+  color: rgba(255, 248, 232, 0.56);
+  font-family: Consolas, monospace;
+}
+
+.det-value {
+  margin-left: 12rpx;
+  font-size: 40rpx;
+  color: #F3C98B;
+}
+
+.det-note {
+  margin-left: 12rpx;
+  font-size: 20rpx;
+  color: rgba(255, 248, 232, 0.42);
+}
+
+.hero-caption {
+  margin-top: 12rpx;
+  font-size: 21rpx;
+  line-height: 1.6;
+  color: rgba(255, 248, 232, 0.46);
+}
+
+.continue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 28rpx;
+  padding: 26rpx 30rpx;
+  border-left: 6rpx solid #C2410C;
+}
+
+.continue-kicker {
+  display: block;
+  font-size: 20rpx;
+  letter-spacing: 3rpx;
+  color: #C2410C;
+}
+
+.continue-title {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.continue-arrow {
+  font-size: 38rpx;
+  color: #C2410C;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search-entry {
+  display: flex;
+  align-items: center;
+  margin-top: 30rpx;
+  padding: 8rpx 18rpx;
+  border: 1rpx solid #E4DCCB;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  color: #7A8290;
+  background: rgba(255, 253, 247, 0.7);
+}
+
+.search-icon {
+  margin-right: 8rpx;
+  font-size: 28rpx;
+}
+
+.chapter-list {
+  margin-top: 4rpx;
+}
+
+.chapter-card {
+  position: relative;
+  margin-bottom: 20rpx;
+  padding: 28rpx 28rpx 24rpx;
+  overflow: hidden;
+}
+
+.chapter-top {
+  display: flex;
+  align-items: flex-start;
+}
+
+.chapter-glyph {
+  flex: none;
+  width: 86rpx;
+  height: 86rpx;
+  margin-right: 22rpx;
+  border-radius: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42rpx;
+  font-family: "Songti SC", "STSong", serif;
+}
+
+.chapter-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.chapter-no {
+  font-size: 18rpx;
+  letter-spacing: 3rpx;
+  font-weight: 700;
+}
+
+.chapter-title {
+  margin-top: 2rpx;
+  font-size: 38rpx;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.chapter-en {
+  font-size: 20rpx;
+  color: #9A927F;
+  letter-spacing: 1rpx;
+}
+
+.chapter-arrow {
+  flex: none;
+  margin-left: 10rpx;
+  font-size: 34rpx;
+  font-weight: 300;
+}
+
+.chapter-sub {
+  margin-top: 18rpx;
+  font-size: 24rpx;
+  line-height: 1.65;
+  color: #5A6270;
+}
+
+.chapter-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 16rpx;
+  font-size: 20rpx;
+  color: #8B8577;
+}
+
+.chapter-meta .dot {
+  margin: 0 10rpx;
+  color: #C9BFA9;
+}
+
+.chapter-progress-text {
+  margin-left: auto;
+  color: #8B8577;
+}
+
+.progress-track {
+  height: 5rpx;
+  margin-top: 14rpx;
+  border-radius: 999rpx;
+  background: #F0E9DA;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999rpx;
+}
+
+.how-card {
+  padding: 8rpx 30rpx;
+}
+
+.how-item {
+  display: flex;
+  padding: 28rpx 0;
+}
+
+.how-index {
+  flex: none;
+  width: 64rpx;
+  font-size: 20rpx;
+  letter-spacing: 1rpx;
+  color: #D9A441;
+  font-family: Consolas, monospace;
+}
+
+.how-body {
+  flex: 1;
+}
+
+.how-title {
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.how-text {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  line-height: 1.7;
+  color: #6B7280;
+}
+
+.how-divider {
+  height: 1rpx;
+  background: #F0E9DA;
+}
+
+.footer {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 54rpx;
+  padding-top: 30rpx;
+  border-top: 1rpx solid #E4DCCB;
+}
+
+.footer-mark {
+  flex: none;
+  width: 66rpx;
+  height: 66rpx;
+  margin-right: 20rpx;
+  border-radius: 16rpx;
+  background: #17202E;
+  color: #F3C98B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  letter-spacing: 1rpx;
+}
+
+.footer-text {
+  font-size: 20rpx;
+  line-height: 1.8;
+  color: #8B8577;
+}
+
+.footer-note {
+  color: #B0A793;
+}

@@ -1,0 +1,275 @@
+.chapter-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #F9F5EC 0%, #F7F3EA 50%, #F3EDDF 100%);
+}
+
+.ch-hero {
+  position: relative;
+  margin: 20rpx;
+  padding: 44rpx 40rpx 40rpx;
+  border-radius: 40rpx;
+  overflow: hidden;
+}
+
+.ch-ghost {
+  position: absolute;
+  top: -46rpx;
+  right: 8rpx;
+  font-size: 300rpx;
+  line-height: 1;
+  opacity: 0.12;
+  font-family: "Songti SC", "STSong", serif;
+  pointer-events: none;
+}
+
+.ch-eyebrow {
+  position: relative;
+  font-size: 19rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+}
+
+.ch-title {
+  position: relative;
+  margin-top: 8rpx;
+  font-size: 66rpx;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  color: #17202E;
+}
+
+.ch-en {
+  position: relative;
+  margin-top: 2rpx;
+  font-size: 20rpx;
+  letter-spacing: 3rpx;
+  color: rgba(23, 32, 46, 0.46);
+  text-transform: uppercase;
+}
+
+.ch-sub {
+  position: relative;
+  margin-top: 26rpx;
+  font-size: 28rpx;
+  line-height: 1.6;
+  font-weight: 600;
+  color: #2E3848;
+}
+
+.ch-intro {
+  position: relative;
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  line-height: 1.8;
+  color: rgba(23, 32, 46, 0.66);
+}
+
+.ch-stats {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+  font-size: 21rpx;
+  color: rgba(23, 32, 46, 0.54);
+}
+
+.ch-stat-dot {
+  margin: 0 12rpx;
+}
+
+.progress-card {
+  margin-top: 28rpx;
+  padding: 28rpx 30rpx 26rpx;
+}
+
+.progress-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.progress-label {
+  font-size: 21rpx;
+  letter-spacing: 3rpx;
+  color: #8B8577;
+}
+
+.progress-num {
+  font-size: 34rpx;
+  font-family: "Songti SC", "STSong", serif;
+  font-weight: 700;
+}
+
+.progress-track {
+  height: 7rpx;
+  margin-top: 16rpx;
+  border-radius: 999rpx;
+  background: #F0E9DA;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  transition: width 0.3s ease;
+}
+
+.progress-hint {
+  margin-top: 14rpx;
+  font-size: 21rpx;
+  line-height: 1.6;
+  color: #8B8577;
+}
+
+.section-block {
+  margin-top: 46rpx;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-start;
+  padding: 0 6rpx;
+}
+
+.section-no {
+  flex: none;
+  width: 86rpx;
+  padding-top: 4rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  font-family: Consolas, monospace;
+}
+
+.section-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.section-title {
+  font-size: 34rpx;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.section-summary {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  line-height: 1.7;
+  color: #7A8290;
+}
+
+.concept-list {
+  margin-top: 18rpx;
+  padding: 4rpx 28rpx;
+}
+
+.concept-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 28rpx 0;
+  border-top: 1rpx solid #F0E9DA;
+}
+
+.concept-row:first-child {
+  border-top: none;
+}
+
+.concept-no {
+  flex: none;
+  width: 54rpx;
+  padding-top: 3rpx;
+  font-size: 20rpx;
+  font-family: Consolas, monospace;
+  color: #B8AE99;
+}
+
+.concept-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 14rpx;
+}
+
+.concept-title-row {
+  display: flex;
+  align-items: center;
+}
+
+.concept-title {
+  font-size: 28rpx;
+  line-height: 1.45;
+  font-weight: 600;
+  color: #17202E;
+}
+
+.read-dot {
+  flex: none;
+  margin-left: 12rpx;
+  padding: 1rpx 10rpx;
+  border-radius: 999rpx;
+  font-size: 17rpx;
+  color: #0F766E;
+  background: #DFF3EE;
+}
+
+.concept-line {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  line-height: 1.65;
+  color: #7A8290;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.anim-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 12rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 999rpx;
+  font-size: 18rpx;
+  color: #B45309;
+  background: #FBEFD5;
+}
+
+.anim-play {
+  margin-right: 6rpx;
+  font-size: 16rpx;
+}
+
+.concept-arrow {
+  flex: none;
+  padding-top: 4rpx;
+  font-size: 36rpx;
+  font-weight: 300;
+  color: #C9BFA9;
+}
+
+.chapter-end {
+  margin-top: 56rpx;
+  padding: 0 16rpx;
+  text-align: center;
+}
+
+.end-line {
+  width: 48rpx;
+  height: 2rpx;
+  margin: 0 auto 20rpx;
+  background: #D9A441;
+}
+
+.end-text {
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+  color: #8B8577;
+}
+
+.end-sub {
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  line-height: 1.7;
+  color: #B0A793;
+}

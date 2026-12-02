@@ -1,0 +1,114 @@
+<block wx:if="{{concept}}">
+  <view class="anim-page">
+    <view class="stage-shell">
+      <canvas type="2d" id="stage" class="stage"></canvas>
+
+      <view class="stage-overlay-top">
+        <text class="stage-chip">{{chapter.no}} · {{chapter.title}}</text>
+        <text class="stage-count">{{stageIndex + 1}} / {{stages.length}}</text>
+      </view>
+
+      <view class="stage-overlay-bottom">
+        <text class="stage-caption">{{stageLabel}}</text>
+        <text class="stage-clock">{{timeText}} / {{duration}}s</text>
+      </view>
+
+      <view class="stage-loading" wx:if="{{!ready}}">
+        <view class="loading-dot"></view>
+        <text>正在准备画布…</text>
+      </view>
+
+      <view class="stage-error" wx:if="{{canvasError}}">
+        <text>画布没有加载成功</text>
+        <view class="retry" bindtap="retryCanvas">重试</view>
+      </view>
+    </view>
+
+    <view class="anim-body">
+      <view class="anim-heading">
+        <view class="anim-kicker" style="color:{{chapter.color}}">{{concept.kicker}}</view>
+        <view class="anim-title display">{{concept.title}}</view>
+        <view class="anim-sub">{{concept.anim.hint}}</view>
+      </view>
+
+      <view class="control-panel">
+        <view class="control-row">
+          <view class="play-btn" bindtap="toggle">
+            <text class="play-glyph">{{playing ? '❚❚' : '▶'}}</text>
+          </view>
+          <view class="replay-btn" bindtap="replay">↺</view>
+          <view class="clock">{{timeText}}</view>
+          <view class="speed-group">
+            <view
+              class="speed-item {{speed === item ? 'active' : ''}}"
+              wx:for="{{speeds}}"
+              wx:key="*this"
+              bindtap="setSpeed"
+              data-speed="{{item}}"
+            >{{item}}×</view>
+          </view>
+        </view>
+
+        <slider
+          class="scrub"
+          min="0"
+          max="100"
+          value="{{progress}}"
+          step="1"
+          activeColor="#F3C98B"
+          backgroundColor="rgba(255,255,255,0.14)"
+          block-color="#FFF8E8"
+          block-size="16"
+          bindchanging="onScrub"
+          bindchange="onSeek"
+        />
+
+        <view class="scrub-meta">
+          <text>拖动看任意一帧</text>
+          <text>{{progress}}%</text>
+        </view>
+      </view>
+
+      <view class="hint-card">
+        <view class="hint-mark">◈</view>
+        <view class="hint-body">
+          <view class="hint-title">看动画时，盯住这三件事</view>
+          <view class="hint-text">先看什么在动，再看什么没动，最后看数字和图形怎样对应。动画不是证明，它是把公式翻译成眼睛能懂的画面。</view>
+        </view>
+      </view>
+
+      <view class="scene-block">
+        <view class="scene-head">
+          <text class="scene-label">本动画分 {{stages.length}} 幕</text>
+          <text class="scene-tip">点一幕，直接跳过去</text>
+        </view>
+        <view class="scene-list">
+          <view
+            class="scene-item {{index === stageIndex ? 'active' : ''}}"
+            wx:for="{{stages}}"
+            wx:key="index"
+            bindtap="jumpStage"
+            data-index="{{index}}"
+          >
+            <view class="scene-rail">
+              <view class="scene-dot"></view>
+              <view class="scene-line" wx:if="{{index !== stages.length - 1}}"></view>
+            </view>
+            <view class="scene-content">
+              <view class="scene-no">0{{index + 1}}</view>
+              <view class="scene-text">{{item.label}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="back-card" bindtap="backToConcept">
+        <view>
+          <view class="back-title">回到概念页</view>
+          <view class="back-sub">把动画里的画面，和定义、公式对一遍</view>
+        </view>
+        <view class="back-arrow">→</view>
+      </view>
+    </view>
+  </view>
+</block>

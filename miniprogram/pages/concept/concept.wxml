@@ -1,0 +1,125 @@
+<block wx:if="{{concept}}">
+  <view class="concept-page">
+    <view class="topbar">
+      <view class="back" bindtap="goBack">‹ 返回</view>
+      <view class="position">{{index}} / {{total}}</view>
+    </view>
+
+    <view class="concept-head">
+      <view class="crumb">
+        <text>{{chapter.no}} · {{chapter.title}}</text>
+        <text class="crumb-slash">/</text>
+        <text>{{section.label}} {{section.title}}</text>
+      </view>
+      <view class="kicker" style="color:{{chapter.color}}">{{concept.kicker}}</view>
+      <view class="concept-title display">{{concept.title}}</view>
+      <view class="one-line">{{concept.oneLine}}</view>
+      <view class="keywords">
+        <text class="keyword" wx:for="{{concept.keywords}}" wx:key="*this">{{item}}</text>
+        <text class="read-badge" wx:if="{{read}}">✓ 已读</text>
+      </view>
+    </view>
+
+    <view class="anim-card" wx:if="{{animMeta}}" bindtap="openAnimation">
+      <view class="anim-icon-wrap">
+        <view class="anim-icon">▶</view>
+      </view>
+      <view class="anim-content">
+        <view class="anim-title-row">
+          <text class="anim-title">动画演示</text>
+          <text class="anim-meta">{{animMeta.duration}} 秒 · {{animMeta.stageCount}} 幕</text>
+        </view>
+        <view class="anim-hint">{{concept.anim.hint}}</view>
+        <view class="anim-cue">点击进入，可拖动、暂停、变速</view>
+      </view>
+      <view class="anim-arrow">→</view>
+    </view>
+
+    <view class="body">
+      <view class="block intuition">
+        <view class="block-label">一句话直觉</view>
+        <view class="intuition-text">{{concept.intuition}}</view>
+      </view>
+
+      <view class="duo">
+        <view class="block soft-card">
+          <view class="block-head">
+            <text class="block-icon">☕</text>
+            <text class="block-label">{{concept.analogy.title}}</text>
+          </view>
+          <view class="block-text">{{concept.analogy.text}}</view>
+        </view>
+        <view class="block soft-card">
+          <view class="block-head">
+            <text class="block-icon">◇</text>
+            <text class="block-label">{{concept.geometry.title}}</text>
+          </view>
+          <view class="block-text">{{concept.geometry.text}}</view>
+        </view>
+      </view>
+
+      <view class="formula-card">
+        <view class="formula-head">
+          <text class="formula-label">{{concept.formula.title}}</text>
+          <text class="formula-tag">MATH</text>
+        </view>
+        <text class="formula-lines">{{formulaText}}</text>
+        <view class="formula-note">{{concept.formula.note}}</view>
+      </view>
+
+      <view class="block">
+        <view class="block-label">拆开看</view>
+        <view class="steps">
+          <view class="step" wx:for="{{concept.steps}}" wx:key="title">
+            <view class="step-no" style="color:{{chapter.color}}">{{index + 1}}</view>
+            <view class="step-body">
+              <view class="step-title">{{item.title}}</view>
+              <view class="step-text">{{item.text}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="pitfall">
+        <view class="pitfall-badge">!</view>
+        <view class="pitfall-body">
+          <view class="pitfall-title">容易踩的坑</view>
+          <view class="pitfall-text">{{concept.pitfall}}</view>
+        </view>
+      </view>
+
+      <view class="remember">
+        <view class="remember-label">一句话记住</view>
+        <view class="remember-text display">{{concept.remember}}</view>
+      </view>
+
+      <view class="block" wx:if="{{related.length}}">
+        <view class="block-label">顺着看下去</view>
+        <view class="related">
+          <view
+            class="related-chip"
+            wx:for="{{related}}"
+            wx:key="id"
+            bindtap="openRelated"
+            data-id="{{item.id}}"
+          >
+            <text class="related-chapter">{{item.chapterNo}}</text>
+            <text>{{item.title}}</text>
+            <text class="related-arrow">↗</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="pager">
+      <view class="pager-btn {{prev ? '' : 'disabled'}}" bindtap="goPrev">
+        <text class="pager-dir">‹ 上一个</text>
+        <text class="pager-title">{{prev ? prev.title : '已经是第一个'}}</text>
+      </view>
+      <view class="pager-btn pager-next {{next ? '' : 'disabled'}}" bindtap="goNext">
+        <text class="pager-dir">下一个 ›</text>
+        <text class="pager-title">{{next ? next.title : '这一章读完了'}}</text>
+      </view>
+    </view>
+  </view>
+</block>

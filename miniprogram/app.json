@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/chapter/chapter",
+    "pages/concept/concept",
+    "pages/animation/animation",
+    "pages/search/search"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#F7F3EA",
+    "navigationBarTitleText": "易于理解的线性代数",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F3EA"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

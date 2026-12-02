@@ -1,0 +1,122 @@
+page {
+  --paper: #F7F3EA;
+  --paper-deep: #EFE8D8;
+  --card: #FFFDF7;
+  --ink: #17202E;
+  --ink-soft: #3D4655;
+  --muted: #7A8290;
+  --line: #E4DCCB;
+  --accent: #C2410C;
+  --gold: #D9A441;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+
+view, text, scroll-view, button, input, slider {
+  box-sizing: border-box;
+}
+
+.display {
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+}
+
+.mono {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+.page-wrap {
+  padding: 0 32rpx 72rpx;
+}
+
+.card {
+  background: var(--card);
+  border: 1rpx solid var(--line);
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 28rpx rgba(52, 43, 28, 0.05);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  background: rgba(23, 32, 46, 0.05);
+}
+
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 92rpx;
+  border-radius: 18rpx;
+  background: #17202E;
+  color: #FFF8E8;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  border: none;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 84rpx;
+  border-radius: 18rpx;
+  background: transparent;
+  color: var(--ink);
+  border: 1rpx solid var(--line);
+  font-size: 27rpx;
+}
+
+.btn-ghost::after {
+  border: none;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin: 40rpx 0 18rpx;
+  font-size: 22rpx;
+  letter-spacing: 4rpx;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.section-label::before {
+  content: "";
+  width: 26rpx;
+  height: 2rpx;
+  background: var(--gold);
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+button {
+  padding: 0;
+  margin: 0;
+  line-height: normal;
+  background: transparent;
+}
+
+button::after {
+  border: none;
+}

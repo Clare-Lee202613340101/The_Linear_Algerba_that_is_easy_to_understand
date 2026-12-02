@@ -1,0 +1,73 @@
+<block wx:if="{{chapter}}">
+  <view class="chapter-page">
+    <view class="ch-hero" style="background:{{chapter.soft}}">
+      <view class="ch-ghost" style="color:{{chapter.color}}">{{chapter.glyph}}</view>
+      <view class="ch-eyebrow" style="color:{{chapter.color}}">CHAPTER {{chapter.no}}</view>
+      <view class="ch-title display">{{chapter.title}}</view>
+      <view class="ch-en">{{chapter.en}}</view>
+      <view class="ch-sub">{{chapter.subtitle}}</view>
+      <view class="ch-intro">{{chapter.intro}}</view>
+      <view class="ch-stats">
+        <text class="ch-stat">{{total}} 个概念</text>
+        <text class="ch-stat-dot">·</text>
+        <text class="ch-stat">{{chapter.sections.length}} 个小节</text>
+      </view>
+    </view>
+
+    <view class="page-wrap">
+      <view class="progress-card card">
+        <view class="progress-head">
+          <text class="progress-label">阅读进度</text>
+          <text class="progress-num" style="color:{{chapter.color}}">{{readCount}} / {{total}}</text>
+        </view>
+        <view class="progress-track">
+          <view class="progress-fill" style="width:{{percent}}%;background:{{chapter.color}}"></view>
+        </view>
+        <view class="progress-hint" wx:if="{{readCount === 0}}">从第一个概念开始，先建立直觉，再回头看公式。</view>
+        <view class="progress-hint" wx:elif="{{readCount !== total}}">已经读完 {{percent}}%，继续沿着小节往下走。</view>
+        <view class="progress-hint" wx:else>这一章读完了。可以回到目录，换一章继续。</view>
+      </view>
+
+      <view class="section-block" wx:for="{{sections}}" wx:key="id">
+        <view class="section-head">
+          <view class="section-no" style="color:{{chapter.color}}">{{item.label}}</view>
+          <view class="section-heading">
+            <view class="section-title display">{{item.title}}</view>
+            <view class="section-summary">{{item.summary}}</view>
+          </view>
+        </view>
+
+        <view class="concept-list card">
+          <view
+            class="concept-row"
+            wx:for="{{item.concepts}}"
+            wx:for-item="p"
+            wx:key="id"
+            bindtap="openConcept"
+            data-id="{{p.id}}"
+          >
+            <view class="concept-no">{{p.no}}</view>
+            <view class="concept-main">
+              <view class="concept-title-row">
+                <text class="concept-title">{{p.title}}</text>
+                <text class="read-dot" wx:if="{{p.read}}">已读</text>
+              </view>
+              <view class="concept-line">{{p.oneLine}}</view>
+              <view class="anim-tag" wx:if="{{p.anim}}">
+                <text class="anim-play">▶</text>
+                <text>动画演示</text>
+              </view>
+            </view>
+            <view class="concept-arrow">›</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="chapter-end">
+        <view class="end-line"></view>
+        <view class="end-text">第 {{chapter.no}} 章 · {{chapter.title}}</view>
+        <view class="end-sub">读完概念后，再回到动画里拖一拖，理解会更牢。</view>
+      </view>
+    </view>
+  </view>
+</block>

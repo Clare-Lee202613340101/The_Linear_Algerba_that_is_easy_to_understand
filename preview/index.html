@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>易于理解的线性代数 · 交互预览</title>
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand-kicker">LINEAR ALGEBRA, VISUALLY</div>
+      <div class="brand-title">易于理解的<br>线性代数</div>
+      <div class="brand-sub">交互式网页预览 · 与小程序共用同一份章节内容与 Canvas 动画</div>
+
+      <div class="search-wrap">
+        <input id="searchInput" type="text" placeholder="搜索概念、关键词、比喻…" autocomplete="off">
+        <span class="search-icon">⌕</span>
+      </div>
+
+      <nav class="nav" id="chapterNav">
+        <div id="sidebarNav"></div>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <span>交互预览 / WEB PREVIEW</span>
+        <span class="preview-tag">6 章 · 36 概念 · 32 动画</span>
+      </div>
+      <div class="mobile-picker-wrap">
+        <label for="mobilePicker">跳到概念</label>
+        <select id="mobilePicker"></select>
+      </div>
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+
+  <script src="../miniprogram/data/chapters.js"></script>
+  <script src="../miniprogram/animations/engine.js"></script>
+  <script src="../miniprogram/animations/ch1.js"></script>
+  <script src="../miniprogram/animations/ch2.js"></script>
+  <script src="../miniprogram/animations/ch3.js"></script>
+  <script src="../miniprogram/animations/ch4.js"></script>
+  <script src="../miniprogram/animations/ch5.js"></script>
+  <script src="../miniprogram/animations/ch6.js"></script>
+  <script src="preview.js"></script>
+</body>
+</html>
